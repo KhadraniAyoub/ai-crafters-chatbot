@@ -10,6 +10,10 @@ pipeline {
         MIG_REGION   = "europe-west1"
     }
 
+    tools {
+        nodejs 'Node20'
+    }
+
     stages {
 
         stage('Checkout') {
@@ -18,17 +22,7 @@ pipeline {
             }
         }
 
-        stage('Install & Test') {
-            agent {
-                docker {
-                    image 'node:20'
-                }
-            }
-            steps {
-                sh 'npm ci'
-                sh 'npm test'
-            }
-        }
+        stage('Install & Test') { steps { sh 'npm install' sh 'npm test' } }
 
         stage('Docker Build') {
             steps {
