@@ -11,7 +11,7 @@ pipeline {
     }
 
     tools {
-        nodejs 'Node20'
+        nodejs 'NodeJS'
     }
 
     stages {
