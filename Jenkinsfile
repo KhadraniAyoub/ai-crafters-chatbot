@@ -11,7 +11,7 @@ pipeline {
     }
 
     tools {
-        nodejs 'NodeJS'
+        nodejs 'Node20'
     }
 
     stages {
@@ -22,7 +22,12 @@ pipeline {
             }
         }
 
-        stage('Install & Test') { steps { sh 'npm install' sh 'npm test' } }
+        stage('Install & Test') {
+            steps {
+                sh 'npm install'
+                sh 'npm test'
+            }
+        }
 
         stage('Docker Build') {
             steps {
