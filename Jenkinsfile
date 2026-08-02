@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        PROJECT_ID   = "your-gcp-project-id"
+        PROJECT_ID   = "tranquil-osprey-404619"
         GCR_HOSTNAME = "gcr.io"
         IMAGE_NAME   = "${GCR_HOSTNAME}/${PROJECT_ID}/ai-crafters-chatbot"
         IMAGE_TAG    = "${env.BUILD_NUMBER}"
