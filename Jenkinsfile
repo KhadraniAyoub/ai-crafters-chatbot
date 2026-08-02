@@ -19,8 +19,13 @@ pipeline {
         }
 
         stage('Install & Test') {
+            agent {
+                docker {
+                    image 'node:20'
+                }
+            }
             steps {
-                sh 'npm install'
+                sh 'npm ci'
                 sh 'npm test'
             }
         }
