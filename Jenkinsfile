@@ -39,10 +39,10 @@ pipeline {
         stage('Push To GCR') {
             steps {
                 withCredentials([file(credentialsId: 'gcp-service-account',
-                                      variable: 'GCP_KEY')]) {
+                      variable: 'GCP_KEY')]) {
                     sh """
                         gcloud auth activate-service-account \
-                          --key-file=${GCP_KEY}
+                          --key-file=\${GCP_KEY}
                         gcloud config set project ${PROJECT_ID}
                         gcloud auth configure-docker --quiet
                         docker push ${IMAGE_NAME}:${IMAGE_TAG}
